@@ -128,6 +128,7 @@ The validated matrix represents only the bounded lab topology exercised by the r
 * **Federated Integration:** [`federated-integration.md`](docs/architecture/federated-integration.md)
 * **Governance & Framework Mapping:** [`bsi-iso-mapping.md`](docs/governance/bsi-iso-mapping.md) & [`firewall-policy.md`](docs/governance/firewall-policy.md)
 * **Detection Engineering:** [`local.rules`](detections/suricata/local.rules) & [`local_rules.xml`](detections/wazuh/local_rules.xml)
+* **SOC Tier 1 Detection Walkthrough:** [Suricata → Wazuh investigation guide](docs/evidence/SOC-TIER1-DETECTION-WALKTHROUGH.md)
 * **Threat Modeling & Graphs:** [`server-ingress-attack-graph.json`](attack-graphs/server-ingress-attack-graph.json) & [`threat-model.md`](docs/threat-model/threat-model.md)
 * **Purple-Team Runbook:** [`RUNBOOK-001`](docs/evidence/purple-team-runs/RUNBOOK-001-recon-and-pivoting.md)
 * **Evidence Manifest:** [`evidence-manifest.json`](docs/evidence/evidence-manifest.json)
