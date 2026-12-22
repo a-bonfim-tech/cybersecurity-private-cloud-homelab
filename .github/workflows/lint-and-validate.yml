@@ -85,6 +85,7 @@ jobs:
           # TShark may drop privileges to its capture helper account. Stage a
           # world-readable copy outside the runner workspace for offline reads.
           staged_dir="$(mktemp -d /tmp/homelab-pcap.XXXXXX)"
+          chmod 0755 "$staged_dir"
           trap 'rm -rf "$staged_dir"' EXIT
           install -m 0644 "$pcap" "$staged_dir/recon.pcap"
 
