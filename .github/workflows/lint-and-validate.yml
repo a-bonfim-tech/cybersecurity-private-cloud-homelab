@@ -78,8 +78,20 @@ jobs:
 
       - name: Validate PCAP integrity and synthetic addresses
         run: |
-          capinfos -c -s -H docs/evidence/pcaps/recon_vlan30_to_vlan20.pcap
-          test "$(tshark -r docs/evidence/pcaps/recon_vlan30_to_vlan20.pcap -Y 'ip.src == 10.10.30.5 && ip.dst == 10.10.20.15 && tcp.flags.syn == 1 && tcp.flags.ack == 0' -T fields -e frame.number | wc -l)" -eq 1
+          set -euo pipefail
+          pcap=docs/evidence/pcaps/recon_vlan30_to_vlan20.pcap
+          capinfos -c -s -H "$pcap"
+
+          # TShark may drop privileges to its capture helper account. Stage a
+          # world-readable copy outside the runner workspace for offline reads.
+          staged_dir="$(mktemp -d /tmp/homelab-pcap.XXXXXX)"
+          trap 'rm -rf "$staged_dir"' EXIT
+          install -m 0644 "$pcap" "$staged_dir/recon.pcap"
+
+          syn_count="$(tshark -r "$staged_dir/recon.pcap" \
+            -Y 'ip.src == 10.10.30.5 && ip.dst == 10.10.20.15 && tcp.flags.syn == 1 && tcp.flags.ack == 0' \
+            -T fields -e frame.number | wc -l | tr -d ' ')"
+          test "$syn_count" -eq 1
 
       - name: Execute Suricata configuration and offline regression tests
         run: tools/run_suricata_tests.sh
