@@ -37,8 +37,7 @@ Firewall enforcement is evidenced at two distinct levels:
 
 Validated scope covers native FreeBSD PF and bounded Suricata/Wazuh testing.
 pfSense, Proxmox, formal compliance and continuous control effectiveness remain
-outside the retained evidence set. The repository is intended to host federated workloads, including the
-**[Bonfim AI Platform](https://github.com/a-bonfim-tech/bonfim-ai-platform)**.
+outside the retained evidence set. The repository is intended to host federated workloads; this README documents only publicly accessible lab artifacts.
 
 ## What This Repository Proves
 
