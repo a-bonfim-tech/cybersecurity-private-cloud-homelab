@@ -1,0 +1,17 @@
+<!-- Wazuh rule for Suricata SID 1000002. Kept apart from local_rules.xml, whose
+     hash is part of the retained WAZUH-EXEC-001 evidence. -->
+<group name="local,suricata,network_security,">
+
+  <!-- SID 1000002 measures connection rate. A match can be a port scan or a
+       legitimate burst, so it needs triage. -->
+  <rule id="100011" level="7">
+    <if_sid>86601</if_sid>
+    <field name="event_type">^alert$</field>
+    <field name="alert.signature_id">^1000002$</field>
+    <description>Suricata detected high-rate VLAN30 SYN activity toward VLAN20 (possible port scan)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+</group>

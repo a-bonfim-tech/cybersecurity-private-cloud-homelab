@@ -74,7 +74,7 @@ jobs:
 
       - name: Validate Wazuh XML syntax
         run: |
-          xmllint --noout detections/wazuh/local_rules.xml
+          xmllint --noout detections/wazuh/*.xml
 
       - name: Validate PCAP integrity and synthetic addresses
         run: |
@@ -109,3 +109,23 @@ jobs:
         env:
           WAZUH_IMAGE: wazuh/wazuh-manager@sha256:c364ef100ba40d501537b1668a5a72bba4c4fbcf39bbef6a02123ff221fc40d0
         run: tools/run_wazuh_tests.sh
+
+  live-suricata-wazuh-path:
+    needs: validate-all
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install live test tooling
+        run: |
+          sudo apt-get update
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y suricata nmap tcpdump jq
+
+      - name: Execute isolated live Suricata to Wazuh test
+        run: sudo tools/run_live_suricata_wazuh_lab.sh "$RUNNER_TEMP/live-pipeline"
+
+      - name: Show logs on failure
+        if: failure()
+        run: tail -n 40 "$RUNNER_TEMP"/live-pipeline/*.log || true
