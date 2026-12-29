@@ -40,6 +40,27 @@
         {"case": "web_paced", "syn": 12, "sid_1000001": 4, "sid_1000002": 0},
         {"case": "web_burst", "syn": 40, "sid_1000001": 32, "sid_1000002": 1}
       ]
+    },
+    {
+      "run_id": "KALI-COMPARISON",
+      "executed_at": "2026-12-29T07:58:33Z",
+      "host": "physical Kali Linux machine",
+      "suricata_version": "8.0.9 RELEASE",
+      "nmap_version": "7.993",
+      "source_commit": "a64e13063aff9c486d9f5cc533086d2c3c10bd9e",
+      "script": "tools/run_live_suricata_lab.sh",
+      "rules_sha256": "132ef2112135471f1b9c8ced41763fc907fb275946ea2ae64715b2967ff4e6a7",
+      "sid_1000002_tested": true,
+      "syn_count_scope": "all destination ports",
+      "result_note": "One run; counts identical to CLOUD-COMPARISON.",
+      "cases": [
+        {"case": "scan_four_ports", "syn": 4, "sid_1000001": 0, "sid_1000002": 0},
+        {"case": "scan_1_100", "syn": 100, "sid_1000001": 0, "sid_1000002": 1},
+        {"case": "scan_1_10000", "syn": 10000, "sid_1000001": 0, "sid_1000002": 1},
+        {"case": "scan_slow", "syn": 25, "sid_1000001": 0, "sid_1000002": 0},
+        {"case": "web_paced", "syn": 12, "sid_1000001": 4, "sid_1000002": 0},
+        {"case": "web_burst", "syn": 40, "sid_1000001": 32, "sid_1000002": 1}
+      ]
     }
   ],
   "production_traffic_observed": false,

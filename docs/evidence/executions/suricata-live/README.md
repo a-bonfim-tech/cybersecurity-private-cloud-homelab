@@ -14,7 +14,7 @@ use a physical interface or reach another host.
 
 ## Results
 
-**Physical Kali Linux machine, Suricata 8.0.9, SID 1000001 only**
+**Baseline: physical Kali Linux machine, Suricata 8.0.9, SID 1000001 only**
 
 | Case | SYNs to the rule's four ports | Alerts |
 | --- | ---: | ---: |
@@ -22,7 +22,8 @@ use a physical interface or reach another host.
 | Scan of ports 1-10000 | 4 | 0 |
 | Four repeated scans of the four ports | 16 | 8 |
 
-**Cloud container, Suricata 7.0.3, both rules, two identical runs**
+**Comparison of both rules: identical counts on the Kali machine (Suricata 8.0.9,
+one run) and in a cloud container (Suricata 7.0.3, two runs)**
 
 | Case | SYNs, all ports | SID 1000001 | SID 1000002 |
 | --- | ---: | ---: | ---: |
@@ -46,8 +47,7 @@ use a physical interface or reach another host.
 - SID 1000002 measures connection rate, not distinct ports. It misses slow and
   very small scans and can alert on a legitimate burst.
 - The threshold is a lab value. No general false-positive rate is established.
-- SID 1000002 has not yet been run on the Kali machine or with Suricata 8.
-- The Kali run used an earlier version of the test script, identified by hash in
+- The Kali baseline used an earlier version of the test script, identified by hash in
   the [summary](SURICATA-LIVE-001-summary.json). The figures come from its console
   output; packet captures and logs are retained outside the repository.
 - No live delivery to a Wazuh manager was tested, and Wazuh rule 100010 does not

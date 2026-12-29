@@ -393,19 +393,19 @@
       "classification": "EXECUTED_SYNTHETIC_TEST_EVIDENCE",
       "generator": "nmap and curl inside isolated network namespaces",
       "tool": "Suricata",
-      "tool_version": "8.0.9 RELEASE (Kali baseline, SID 1000001); 7.0.3 RELEASE (comparison of both rules)",
+      "tool_version": "8.0.9 RELEASE (Kali); 7.0.3 RELEASE (cloud container)",
       "command": "sudo tools/run_live_suricata_lab.sh <TEMP_OUTPUT>",
-      "timestamp": "2026-12-29T07:46:58Z",
+      "timestamp": "2026-12-29T07:58:33Z",
       "environment": "physical Kali Linux machine and Ubuntu 24.04 cloud container",
       "input_path": "tools/run_live_suricata_lab.sh",
       "input_sha256": "eae7e0b9df59bacaf087c4aad08f0454a06294a41ceca04853f45d3c68247ad6",
       "output_path": "docs/evidence/executions/suricata-live/SURICATA-LIVE-001-summary.json",
-      "output_sha256": "b5de13d81168fbab883ab1be32a058e42d77cae9719f83bf0defca7e97715488",
+      "output_sha256": "5c72a8ebc3a3885ce5a62b2822984d3b44c7917da148e54494db9fbb7541a70d",
       "rule_id": "1000001, 1000002",
       "expected_result": "SID 1000002 alerts on fast multi-port scans and not on paced web requests",
-      "actual_result": "SID 1000001 missed ordinary scans and alerted on paced web requests; SID 1000002 did neither in the comparison run",
+      "actual_result": "SID 1000001 missed ordinary scans and alerted on paced web requests; SID 1000002 did neither in the comparison runs",
       "verification_status": "VALIDATED",
-      "limitations": "The Kali baseline used an earlier script and did not test SID 1000002. Generated lab traffic only; no Wazuh ingestion."
+      "limitations": "The initial Kali baseline used an earlier script. Generated lab traffic only; no Wazuh ingestion."
     }
   ]
 }
