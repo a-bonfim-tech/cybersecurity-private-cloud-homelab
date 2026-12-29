@@ -58,7 +58,7 @@ outside the retained evidence set. The repository is intended to host federated 
 | Network segmentation | NATIVE_PF_AND_REFERENCE_HARNESS_TESTED | Native FreeBSD PF execution validates routing, NAT, inter-zone allow/deny behavior and controlled reboot persistence; the nftables harness remains complementary reference-policy evidence. pfSense and Proxmox deployment remain unproven. |
 | Peer-trusted guest network | HISTORICAL_PERSISTENCE_EVIDENCE | The retained historical guest package includes both `/27` and `/24` address states across its correction procedure. It remains bounded guest-configuration evidence and is not authoritative for the current topology. |
 | Proxmox infrastructure | CONFIGURED | Terraform is present; no `terraform apply` evidence is claimed. |
-| Suricata reconnaissance detection | TESTED | Suricata 8.0.6 emitted one alert for the positive PCAP and zero for two bounded negative controls. |
+| Suricata reconnaissance detection | TESTED | Suricata 8.0.6 emitted one alert for the positive PCAP and zero for two bounded negative controls. A separate [live test](docs/evidence/executions/suricata-live/README.md) documents a false negative and false positives of SID 1000001 and compares it with SID 1000002. |
 | Wazuh correlation | TESTED | Wazuh 4.14.7 `wazuh-logtest` matched rule 100010 and passed two bounded negative controls; manager operation is unproven. |
 | BSI / ISO/IEC alignment | MAPPED | Mapping is not certification or formal compliance. |
 
