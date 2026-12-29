@@ -386,6 +386,26 @@
       "actual_result": "Observed allow and deny paths matched policy; four NAT rules loaded; PF, IPv4 forwarding and management SSH recovered after controlled reboot",
       "verification_status": "VALIDATED",
       "limitations": "Local UTM FreeBSD PF lab evidence only; does not prove pfSense, Proxmox, production readiness, compliance or continuous operating effectiveness."
+    },
+    {
+      "evidence_id": "SURICATA-LIVE-001",
+      "scenario_id": "SCN-RECON-001",
+      "classification": "EXECUTED_SYNTHETIC_TEST_EVIDENCE",
+      "generator": "nmap and curl inside isolated network namespaces",
+      "tool": "Suricata",
+      "tool_version": "8.0.9 RELEASE (Kali baseline, SID 1000001); 7.0.3 RELEASE (comparison of both rules)",
+      "command": "sudo tools/run_live_suricata_lab.sh <TEMP_OUTPUT>",
+      "timestamp": "2026-12-29T07:46:58Z",
+      "environment": "physical Kali Linux machine and Ubuntu 24.04 cloud container",
+      "input_path": "tools/run_live_suricata_lab.sh",
+      "input_sha256": "eae7e0b9df59bacaf087c4aad08f0454a06294a41ceca04853f45d3c68247ad6",
+      "output_path": "docs/evidence/executions/suricata-live/SURICATA-LIVE-001-summary.json",
+      "output_sha256": "b5de13d81168fbab883ab1be32a058e42d77cae9719f83bf0defca7e97715488",
+      "rule_id": "1000001, 1000002",
+      "expected_result": "SID 1000002 alerts on fast multi-port scans and not on paced web requests",
+      "actual_result": "SID 1000001 missed ordinary scans and alerted on paced web requests; SID 1000002 did neither in the comparison run",
+      "verification_status": "VALIDATED",
+      "limitations": "The Kali baseline used an earlier script and did not test SID 1000002. Generated lab traffic only; no Wazuh ingestion."
     }
   ]
 }

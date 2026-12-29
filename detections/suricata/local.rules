@@ -5,3 +5,10 @@
 # does not detect UDP, ACK, FIN, NULL or distributed scans. The threshold is a
 # lab baseline and must be tuned against observed benign traffic.
 alert tcp 10.10.30.0/24 any -> 10.10.20.0/24 [22,80,443,8080] (msg:"HOMELAB VLAN30 repeated SYN reconnaissance toward VLAN20"; flow:to_server,stateless; flags:S,CE; detection_filter:track by_src,count 8,seconds 10; classtype:attempted-recon; sid:1000001; rev:4; metadata:created_at 2026_08_13,attack_target Server,mitre_tactic_id TA0043,mitre_technique_id T1046;)
+
+# SID 1000002 alerts once per source and ten-second window after 20 TCP SYN
+# packets from VLAN 30 to any port in VLAN 20. It measures connection rate, not
+# distinct ports: slow or very small scans stay below the threshold, and a burst
+# of legitimate connections can match. SID 1000001 is kept unchanged because
+# retained evidence and Wazuh rule 100010 refer to it.
+alert tcp 10.10.30.0/24 any -> 10.10.20.0/24 any (msg:"HOMELAB VLAN30 high-rate SYN activity toward VLAN20"; flow:to_server,stateless; flags:S,CE; threshold:type both,track by_src,count 20,seconds 10; classtype:attempted-recon; sid:1000002; rev:1; metadata:created_at 2026_12_29,attack_target Server,mitre_tactic_id TA0043,mitre_technique_id T1046;)

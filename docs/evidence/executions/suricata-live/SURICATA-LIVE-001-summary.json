@@ -1,0 +1,48 @@
+{
+  "evidence_id": "SURICATA-LIVE-001",
+  "scenario_id": "SCN-RECON-001",
+  "classification": "EXECUTED_SYNTHETIC_TEST_EVIDENCE",
+  "environment": "Linux network namespaces joined by a veth pair; no physical interface used",
+  "runs": [
+    {
+      "run_id": "KALI-BASELINE",
+      "executed_at": "2026-12-29T07:46:58Z",
+      "host": "physical Kali Linux machine, kernel 7.3.7+kali.3-amd64",
+      "suricata_version": "8.0.9 RELEASE",
+      "nmap_version": "7.993",
+      "source_commit": "c2052fc13a70391e5ffb00859c28e4d96ef7c4b7",
+      "script_sha256": "e6fbf34ff135512f05aa18f02d8fe20bf0356f34f0b122d434f96aabddafe8cf",
+      "script_note": "Earlier three-case version of the live test; not included in this repository.",
+      "sid_1000002_tested": false,
+      "syn_count_scope": "destination ports 22, 80, 443 and 8080 only",
+      "cases": [
+        {"case": "single scan of ports 22,80,443,8080", "matching_syn": 4, "sid_1000001": 0},
+        {"case": "scan of ports 1-10000", "matching_syn": 4, "sid_1000001": 0},
+        {"case": "four repeated scans of ports 22,80,443,8080", "matching_syn": 16, "sid_1000001": 8}
+      ]
+    },
+    {
+      "run_id": "CLOUD-COMPARISON",
+      "executed_at": ["2026-12-29T07:52:37Z", "2026-12-29T07:53:57Z"],
+      "host": "Ubuntu 24.04 cloud container",
+      "suricata_version": "7.0.3 RELEASE",
+      "nmap_version": "7.94SVN",
+      "script": "tools/run_live_suricata_lab.sh",
+      "rules_sha256": "132ef2112135471f1b9c8ced41763fc907fb275946ea2ae64715b2967ff4e6a7",
+      "sid_1000002_tested": true,
+      "syn_count_scope": "all destination ports",
+      "result_note": "Both runs produced identical counts.",
+      "cases": [
+        {"case": "scan_four_ports", "syn": 4, "sid_1000001": 0, "sid_1000002": 0},
+        {"case": "scan_1_100", "syn": 100, "sid_1000001": 0, "sid_1000002": 1},
+        {"case": "scan_1_10000", "syn": 10000, "sid_1000001": 0, "sid_1000002": 1},
+        {"case": "scan_slow", "syn": 25, "sid_1000001": 0, "sid_1000002": 0},
+        {"case": "web_paced", "syn": 12, "sid_1000001": 4, "sid_1000002": 0},
+        {"case": "web_burst", "syn": 40, "sid_1000001": 32, "sid_1000002": 1}
+      ]
+    }
+  ],
+  "production_traffic_observed": false,
+  "wazuh_ingestion_tested": false,
+  "control_effectiveness_claimed": false
+}
